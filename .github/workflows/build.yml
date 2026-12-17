@@ -12,6 +12,9 @@ jobs:
           gh release download v1 --repo ${{ github.repository }} --pattern raki.zip
           mkdir project
           unzip -q raki.zip -d project
+      - name: Fix R ids for AGP 8
+        working-directory: project
+        run: echo "android.nonFinalResIds=false" >> gradle.properties
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - name: Install NDK 24 and CMake 3.22.1
